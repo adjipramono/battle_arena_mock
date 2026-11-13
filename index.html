@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle Arena</title>
+  <!-- STYLE: how the page LOOKS (style.css) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <img class="logo" src="images/logo-eureka-color.png" alt="Eureka STEM Academy">
+    <p class="record" id="record"></p>
+  </header>
+
+  <main>
+
+    <!-- ===================== SCREEN 1: TITLE ===================== -->
+    <section id="title-screen" class="screen">
+      <div class="title-card">
+        <h1>Battle Arena</h1>
+        <p class="tagline">A hero fights a monster. The first to reach 0 HP loses!</p>
+
+        <div class="vs-pictures">
+          <img src="images/hero.gif" alt="Byte the knight" width="150" height="150">
+          <span class="vs-badge">VS</span>
+          <img src="images/monster.gif" alt="Bugzilla the bug monster" width="150" height="150">
+        </div>
+
+        <details>
+          <summary>How to play</summary>
+          <ol>
+            <li>Both fighters start with 100 HP.</li>
+            <li>Each turn, choose to <strong>attack</strong>, <strong>heal</strong>, or <strong>defend</strong>.</li>
+            <li>Defend cuts the monster's next hit in half.</li>
+            <li>Any hit has a 1 in 5 chance of being a critical hit (double damage).</li>
+            <li>The first fighter to reach 0 HP loses.</li>
+          </ol>
+        </details>
+
+        <form id="start-form">
+          <p class="field">
+            <label for="hero-name">Hero name</label>
+            <input type="text" id="hero-name" maxlength="16" placeholder="Byte" autocomplete="off">
+          </p>
+
+          <fieldset class="field">
+            <legend>Difficulty</legend>
+            <div class="pill-group">
+              <input type="radio" id="easy" name="difficulty" value="easy">
+              <label for="easy">Easy</label>
+              <input type="radio" id="normal" name="difficulty" value="normal" checked>
+              <label for="normal">Normal</label>
+              <input type="radio" id="hard" name="difficulty" value="hard">
+              <label for="hard">Hard</label>
+            </div>
+          </fieldset>
+
+          <p class="field">
+            <label for="monster-type">Choose your monster</label>
+            <select id="monster-type">
+              <option>Bugzilla</option>
+              <option>Null Pointer</option>
+              <option>Infinite Loop</option>
+            </select>
+          </p>
+
+          <button type="submit" id="start-btn" class="btn">Start Battle</button>
+        </form>
+        <p id="start-error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ===================== SCREEN 2: ARENA ===================== -->
+    <section id="arena-screen" class="screen hidden">
+
+      <!-- replaces: show_status() from the console game -->
+      <div id="status-panel">
+        <article class="fighter" id="hero-card">
+          <h2 id="hero-title">Byte</h2>
+          <div class="stage" id="hero-stage">
+            <img id="hero-img" src="images/hero.gif" alt="Byte the knight" width="170" height="170">
+          </div>
+          <p class="hp-label">HP <span id="hero-hp">100</span> / 100</p>
+          <div class="hp-bar" role="progressbar" aria-label="Hero health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div id="hero-bar" class="hp-fill hp-high"></div>
+          </div>
+        </article>
+
+        <div class="vs">VS</div>
+
+        <article class="fighter" id="monster-card">
+          <h2 id="monster-title">Bugzilla</h2>
+          <div class="stage" id="monster-stage">
+            <img id="monster-img" src="images/monster.gif" alt="Bugzilla the bug monster" width="170" height="170">
+          </div>
+          <p class="hp-label">HP <span id="monster-hp">100</span> / 100</p>
+          <div class="hp-bar" role="progressbar" aria-label="Monster health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div id="monster-bar" class="hp-fill hp-high"></div>
+          </div>
+        </article>
+      </div>
+
+      <p id="announce" class="announce" aria-live="polite">Your move!</p>
+
+      <!-- replaces: input("a / h") from the console game. Buttons only offer VALID choices. -->
+      <div id="actions" class="actions">
+        <button id="attack-btn" class="action-btn" type="button">Attack <kbd>A</kbd></button>
+        <button id="heal-btn" class="action-btn" type="button">Heal <kbd>H</kbd></button>
+        <button id="defend-btn" class="action-btn" type="button">Defend <kbd>D</kbd></button>
+      </div>
+
+      <!-- replaces: the print() lines from the console game -->
+      <section class="log-card">
+        <h2>Battle log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </section>
+
+    <!-- ===================== SCREEN 3: GAME OVER ===================== -->
+    <section id="game-over-screen" class="screen hidden">
+      <div class="over-card">
+        <img id="winner-img" src="images/hero.gif" alt="The winner" width="190" height="190">
+        <!-- replaces: the final "You win!" / "You lose!" message -->
+        <h2 id="result"></h2>
+        <p id="summary"></p>
+        <div class="over-buttons">
+          <button type="button" id="play-again-btn" class="btn">Play again</button>
+          <button type="button" id="back-btn" class="btn secondary">Change settings</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Battle Arena &middot; Built with HTML, CSS, and code &middot; Eureka STEM Academy</p>
+  </footer>
+
+  <!-- LOGIC: the game rules. This file decides everything: who hits, how hard, who wins. -->
+  <script src="engine-local.js"></script>
+  <!-- SCREEN CODE: shows what the engine decided (HP bars, pictures, battle log). -->
+  <script src="game.js"></script>
+</body>
+</html>
