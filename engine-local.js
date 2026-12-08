@@ -24,35 +24,32 @@ const DAMAGE_RANGE = {
 
 // A random whole number from low to high, including both.
 function randomInt(low, high) {
-  return Math.floor(Math.random() * (high - low + 1)) + low;
+  
 }
 
 // Python: roll_damage(low=5, high=15)
 function rollDamage(low = 5, high = 15) {
-  return randomInt(low, high);
+  
 }
 
 // Python: attack(hp, damage). Subtract the damage, but never go below 0.
 function attack(hp, damage) {
-  return Math.max(0, hp - damage);
+  
 }
 
 // Python: heal(hp, amount=15, max_hp=100). Add HP, but never go above the maximum.
 function heal(hp, amount = 15, maxHp = MAX_HP) {
-  return Math.min(maxHp, hp + amount);
+  
 }
 
 // 1 in 5 hits is a critical hit (20%).
 function isCritical() {
-  return randomInt(1, 5) === 1;
+  
 }
 
 // The monster's "brain": when it is badly hurt, it sometimes heals (1 time in 3).
 function enemyChoice(monsterHp) {
-  if (monsterHp < 30 && randomInt(1, 3) === 1) {
-    return "heal";
-  }
-  return "attack";
+  
 }
 
 
